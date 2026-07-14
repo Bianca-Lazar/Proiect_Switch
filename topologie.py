@@ -26,7 +26,7 @@ def make_network():
     # opreste rutarea nativa pe acest host
     sw.cmd('sysctl -w net.ipv4.ip_forward=0')
            
-    #deactivate IPv6
+    #deactivate IPv6 due to the great amount of messages
     for node in net.hosts:
         node.cmd('sysctl -w net.ipv6.conf.all.disable_ipv6=1')
         node.cmd('sysctl -w net.ipv6.conf.default.disable_ipv6=1')
@@ -34,8 +34,12 @@ def make_network():
     print("we save the logs in /tmp")
     sw.cmd('python3 switch.py > /tmp/sw.log 2>&1 &')
 
+    print("done, let's enter minet CLI")
+    CLI(net)
 
 
+    sw.cmd('kill %python3')
+    net.stop()
 
 
 if __name__ == '__main__':
