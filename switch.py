@@ -27,6 +27,7 @@ def proceseaza_pachete(pachet):
     else:
         for iface in interfete :
             if iface != interfata_intrare:
-                sendp(pachet, iafec=iface, verbose = False)
+                sendp(pachet, iface=iface, verbose = False)
 
 print("Switch is running")
+sniff(iface = interfete, prn = proceseaza_pachete, store = 0, filter = "inbound")

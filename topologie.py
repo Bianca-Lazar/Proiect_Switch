@@ -44,5 +44,3 @@ def make_network():
 
 if __name__ == '__main__':
     make_network()
-
-
