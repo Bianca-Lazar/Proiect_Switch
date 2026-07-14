@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-
-
 from mininet.net import Mininet
 from mininet.cli import CLI
-
 
 def make_network():
     net = Mininet()
@@ -24,6 +21,18 @@ def make_network():
     net.addLink(h2, sw) #'sw-eth1'
     net.addLink(h3, sw) #'sw-eth2'
 
+    net.start()
+
+    # opreste rutarea nativa pe acest host
+    sw.cmd('sysctl -w net.ipv4.ip_forward=0')
+           
+    #deactivate IPv6
+    for node in net.hosts:
+        node.cmd('sysctl -w net.ipv6.conf.all.disable_ipv6=1')
+        node.cmd('sysctl -w net.ipv6.conf.default.disable_ipv6=1')
+
+    print("we save the logs in /tmp")
+    sw.cmd('python3 switch.py > /tmp/sw.log 2>&1 &')
 
 
 
